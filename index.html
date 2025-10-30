@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Day 3 — I Miss You</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+  :root{
+    --bg: #ffffff;
+    --accent: #ff6b8a;
+    --muted: #9b9b9b;
+    --card-radius: 14px;
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    background:var(--bg);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:calc(18px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
+    box-sizing:border-box;
+    background: linear-gradient(180deg, rgba(255,240,245,0.6), #fff);
+  }
+  .card{
+    width:100%;
+    max-width:520px;
+    border-radius:var(--card-radius);
+    padding:18px;
+    box-sizing:border-box;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(20,20,20,0.06);
+    animation: pop .36s ease;
+  }
+  @keyframes pop{ from{opacity:0; transform: translateY(8px) scale(.995)} to{opacity:1; transform:none}}
+  header{display:flex;gap:12px;align-items:center}
+  .avatar{
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);display:flex;align-items:center;justify-content:center;font-size:26px;
+    box-shadow: 0 6px 18px rgba(255,107,138,0.08);
+  }
+  h1{margin:0;font-size:18px;line-height:1.12}
+  p.lead{margin:6px 0 14px;color:var(--muted);font-size:14px}
+  .question{margin-top:10px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button.btn{
+    flex:1 1 auto;
+    min-width:120px;
+    border:0;
+    padding:12px 14px;
+    border-radius:12px;
+    font-size:15px;
+    background:transparent;
+    cursor:pointer;
+    transition:all .18s ease;
+    color:#111;
+    border:1px solid rgba(0,0,0,0.06);
+  }
+  button.btn.primary{
+    background:linear-gradient(90deg,var(--accent), #ff9eb1);
+    color: #fff;
+    border: none;
+    box-shadow: 0 8px 18px rgba(255,107,138,0.12);
+  }
+  button.btn.ghost{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid rgba(255,107,138,0.12);
+  }
+  .hidden{display:none}
+  .result{
+    margin-top:14px;
+    padding:14px;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+  .result p{margin:8px 0 0; font-size:15px; line-height:1.4}
+  .signature{margin-top:12px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .from{font-weight:600;color:#222}
+  .small{font-size:13px;color:var(--muted)}
+  .fade-in { animation: fade .28s ease both }
+  @keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+  .love-note{
+    margin-top:30px;
+    text-align:center;
+    font-family:'Great Vibes', cursive;
+    font-size:34px;
+    color:#ff5c8d;
+    text-shadow: 0 0 12px rgba(255,92,141,0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 6px rgba(255,92,141,0.4), 0 0 12px rgba(255,92,141,0.4); }
+    to   { text-shadow: 0 0 18px rgba(255,92,141,0.6), 0 0 28px rgba(255,92,141,0.8); }
+  }
+  @media (max-width:420px){
+    .love-note{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card" role="main" aria-labelledby="title">
+    <header>
+      <div class="avatar">🌸</div>
+      <div>
+        <h1 id="title">Hey my love — the wedding must be beautiful, but my heart misses you.</h1>
+        <p class="lead">I made this little page to tell you what I'm feeling while you're away. Tap a few buttons so I can share my heart with you. ❤️</p>
+      </div>
+    </header>
+
+    <section class="question" id="q1">
+      <strong>1) How's the wedding going?</strong>
+      <div class="btn-row" role="group" aria-label="wedding status">
+        <button class="btn" data-answer="beautiful">It's beautiful ✨</button>
+        <button class="btn" data-answer="missboth">Fun but I miss you 🥺</button>
+        <button class="btn" data-answer="loud">So loud here 😂</button>
+      </div>
+    </section>
+
+    <section class="question hidden" id="q2">
+      <strong>2) Want to hear what I miss most about you?</strong>
+      <div class="btn-row">
+        <button class="btn primary" id="tellMe">Yes, tell me 💞</button>
+        <button class="btn ghost" id="surpriseMe">Surprise me 💫</button>
+      </div>
+    </section>
+
+    <div class="result hidden" id="resultBox" aria-live="polite">
+      <div id="resultText"></div>
+      <div class="signature">
+        <div class="from">From: You’s Deepansh ❤️</div>
+        <div class="small">Counting the minutes until you're back.</div>
+      </div>
+      <div style="margin-top:12px" class="btn-row">
+        <button class="btn primary" id="copyResult">Copy message</button>
+        <button class="btn" id="editResult">Edit</button>
+      </div>
+    </div>
+
+    <!-- Final love note -->
+    <div class="love-note">
+      I love you GLady ❤️
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $all = s => Array.from(document.querySelectorAll(s));
+
+  const q1 = $('#q1'), q2 = $('#q2'), resultBox = $('#resultBox'), resultText = $('#resultText');
+
+  function show(el){ if(!el) return; el.classList.remove('hidden'); el.classList.add('fade-in'); setTimeout(()=>el.classList.remove('fade-in'),360) }
+  function hide(el){ if(!el) return; el.classList.add('hidden') }
+
+  $all('#q1 .btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      q1.dataset.selection = btn.dataset.answer;
+      show(q2);
+      btn.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:220});
+    });
+  });
+
+  $('#tellMe').addEventListener('click', ()=>{
+    const sel = q1.dataset.selection || 'beautiful';
+    const text = messageFor(sel, false);
+    resultText.innerHTML = '<p>'+text.replace(/\\n/g,'<br>')+'</p>';
+    show(resultBox);
+    resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  $('#surpriseMe').addEventListener('click', ()=>{
+    const sel = q1.dataset.selection || 'beautiful';
+    const text = messageFor(sel, true);
+    resultText.innerHTML = '<p>'+text.replace(/\\n/g,'<br>')+'</p>';
+    show(resultBox);
+    resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  $('#copyResult').addEventListener('click', ()=>{
+    const txt = resultText.innerText || '';
+    navigator.clipboard?.writeText(txt).then(()=> alert('Message copied 💌')).catch(()=> alert('Copied (fallback)'));
+  });
+
+  $('#editResult').addEventListener('click', ()=>{
+    const cur = resultText.innerText || '';
+    const edited = prompt('Edit your message:', cur);
+    if(edited !== null) resultText.innerText = edited;
+  });
+
+  function messageFor(choice, surprise){
+    const base = {
+      beautiful: [
+        "I can picture you there, glowing in the lights. Even surrounded by beauty, my favourite sight is you.\nI miss your laugh, your hand in mine, the way you make every moment sweeter.",
+        "My love, the wedding may be full of smiles, but my heart is quiet without you. Come back soon — everything feels softer when we're together."
+      ],
+      missboth: [
+        "Knowing you're having fun warms me, but I keep imagining stealing you away for a quiet moment. I miss your voice, your warmth, the tiny things only I notice.",
+        "I miss the way you fall asleep against me, the way your hair smells, and how your laugh fills my whole day. Hurry home, my world is missing its light."
+      ],
+      loud: [
+        "Even if it's loud and lively, I wish I could be the one to make you smile across the crowd. I miss our quiet talks and your calm presence beside me.",
+        "I miss you more than I thought possible—your smile, your eyes, the simple way you fit perfectly next to me. Come back soon, love."
+      ]
+    };
+    const pool = base[choice] || base['beautiful'];
+    return surprise ? pool[1] : pool[0];
+  }
+
+  setTimeout(()=> { if(q2 && q2.classList.contains('hidden')) show(q2); }, 1800);
+})();
+</script>
+</body>
+</html>
